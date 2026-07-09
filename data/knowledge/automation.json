@@ -1,0 +1,101 @@
+[
+  {
+    "id": "KT-AUTO-000",
+    "topic": "Test Automation Strategy",
+    "keywords": [
+      "test automation strategy",
+      "automation strategy qa",
+      "automation approach"
+    ],
+    "answer": "A test automation strategy defines what to automate, in what order, and with what tooling - typically following the test pyramid: many fast unit tests, fewer integration/API tests, and a thin layer of UI end-to-end tests for critical flows only.\n\nKey strategic decisions: which flows justify automation investment (high-frequency regression risk, business-critical paths) vs. which are better left manual (rarely-changing, low-risk, or highly exploratory areas), and how automation fits into the CI/CD pipeline (what blocks a build vs. what runs nightly).\n\nCommon pitfalls: over-investing in brittle UI automation while under-investing in faster, more stable API/integration coverage, and automating everything indiscriminately rather than prioritizing by risk and ROI.\n\nBest practice: start automation coverage from your most business-critical, most frequently regression-tested flows first - this is where automation pays back its build/maintenance cost fastest."
+  },
+  {
+    "id": "KT-AUTO-001",
+    "topic": "Choosing an Automation Framework",
+    "keywords": [
+      "automation framework selection",
+      "choosing test framework",
+      "test automation tool selection"
+    ],
+    "answer": "Framework selection should be driven by the application under test (web, mobile, API, desktop), team skillset (language/tooling familiarity), and CI/CD ecosystem fit - not by trend-chasing the newest tool.\n\nKey evaluation criteria: community support and long-term maintenance activity, built-in parallelization and reporting, ease of debugging failures, and integration with existing CI infrastructure.\n\nCommon mistakes: choosing a framework the team doesn't have skills for and underestimating the ramp-up cost, and selecting based on a single flashy feature while ignoring day-to-day maintenance burden (flaky-test debugging, reporting quality).\n\nBest practice: run a small time-boxed proof-of-concept with 2-3 candidate frameworks on a real slice of your actual application before committing - theoretical comparisons rarely surface the practical friction points that matter most."
+  },
+  {
+    "id": "KT-AUTO-002",
+    "topic": "Page Object Model Pattern",
+    "keywords": [
+      "page object model",
+      "pom design pattern",
+      "test automation design pattern"
+    ],
+    "answer": "The Page Object Model separates 'how to interact with a page' (locators, actions) from 'what the test verifies' (assertions, business logic), making automation suites more maintainable as the application's UI evolves.\n\nKey structure: one class per page or major component, exposing methods for user actions (login(), addToCart()) rather than exposing raw locators to test files, so a UI change only requires updating the page object, not every test that touches that page.\n\nCommon anti-patterns: page objects that grow into massive 'god classes' covering the entire app instead of being scoped per page/component, and test files reaching past the page object to manipulate locators directly, defeating the pattern's purpose.\n\nBest practice: keep page objects focused and composable (a shared 'Header' or 'NavBar' object reused across pages) rather than duplicating common element locators across every page class."
+  },
+  {
+    "id": "KT-AUTO-003",
+    "topic": "Test Data Management",
+    "keywords": [
+      "test data management",
+      "test data strategy automation",
+      "automation test data"
+    ],
+    "answer": "Test data management ensures automated tests have reliable, isolated data to run against - a major source of flakiness when tests share or depend on data state from other tests or manual testers.\n\nKey approaches: generating fresh test data per test run (via API calls or factory functions) rather than relying on fixed shared records, using dedicated test accounts/environments isolated from other testing activity, and cleaning up created data after tests complete.\n\nCommon defects: tests failing intermittently because another test or a human tester modified shared data mid-run, and test data left behind after failed runs slowly polluting the environment over time.\n\nBest practice: design every automated test to create and own its own data (via API/database setup) and clean it up afterward, so tests can run in any order, in parallel, and repeatedly without interfering with each other."
+  },
+  {
+    "id": "KT-AUTO-004",
+    "topic": "Flaky Test Management",
+    "keywords": [
+      "flaky test management",
+      "flaky tests",
+      "reducing test flakiness"
+    ],
+    "answer": "Flaky tests - tests that pass and fail inconsistently without code changes - are one of the biggest threats to automation ROI, since teams quickly lose trust in a suite that 'cries wolf' and start ignoring failures altogether.\n\nCommon root causes: race conditions/timing issues (missing proper waits), shared/polluted test data, environment instability, and test-order dependencies (a test that only passes when run after another specific test).\n\nKey mitigation approach: track flakiness rate per test over time (not just pass/fail on a single run), quarantine chronically flaky tests out of the blocking suite while they're fixed rather than letting them erode trust in the whole suite, and root-cause rather than just adding retries as a permanent fix.\n\nBest practice: treat retries as a temporary stabilizer while investigating, never as the actual fix - a test that only passes on retry is telling you something real about instability, either in the test or the application."
+  },
+  {
+    "id": "KT-AUTO-005",
+    "topic": "CI/CD Pipeline Integration",
+    "keywords": [
+      "automation ci cd integration",
+      "test automation pipeline"
+    ],
+    "answer": "Integrating automation into CI/CD means deciding which tests run at which pipeline stage - fast unit/API tests on every commit, a focused smoke suite on every merge/deploy, and full regression on a scheduled or pre-release cadence.\n\nKey design considerations: keeping the commit-blocking suite fast (minutes, not hours) so it doesn't slow down developer velocity, and ensuring failures produce actionable artifacts (logs, screenshots, traces) directly in the CI output.\n\nCommon defects: a bloated 'blocking' suite that includes slow, low-value tests, discouraging developers from waiting for or trusting CI results, and pipelines that don't fail the build clearly on test failure, letting broken code merge silently.\n\nBest practice: tier your suite explicitly (smoke → regression → full) and configure the CI pipeline to run each tier at the appropriate stage, rather than running your entire suite at every single trigger point."
+  },
+  {
+    "id": "KT-AUTO-006",
+    "topic": "Automation ROI & Metrics",
+    "keywords": [
+      "automation roi",
+      "automation metrics",
+      "measuring test automation success"
+    ],
+    "answer": "Automation ROI should be measured by more than just 'number of tests' - meaningful metrics include defect escape rate (bugs automation should have caught but didn't), suite execution time trend, flakiness rate, and maintenance hours spent per sprint.\n\nKey questions to track: is the suite catching real regressions before release (value), is it becoming slower/flakier over time (decay), and is maintenance cost trending down as the suite matures (a healthy sign) or up (a warning sign of technical debt).\n\nCommon mistakes: reporting only 'test count' or 'coverage percentage' as success metrics, which can be gamed and don't reflect actual defect-catching value or suite health.\n\nBest practice: report automation health alongside automation value - a suite with high coverage but high flakiness and rising maintenance cost is not actually delivering ROI, even if the raw test count looks impressive."
+  },
+  {
+    "id": "KT-AUTO-007",
+    "topic": "Cross-Browser & Cross-Device Automation",
+    "keywords": [
+      "cross browser testing automation",
+      "cross device automation",
+      "browser matrix testing"
+    ],
+    "answer": "Cross-browser/device automation validates consistent behavior across the browser and device combinations your real user base actually uses, typically run via cloud device/browser farms (BrowserStack, Sauce Labs) or containerized browser grids.\n\nKey strategy: prioritize your matrix by actual analytics data (which browsers/devices/OS versions your users use) rather than testing every combination equally, and run the full cross-browser matrix on a lower frequency (nightly/pre-release) than your fast core suite.\n\nCommon defects: browser-specific CSS/JS rendering differences that only appear on one engine, and mobile-specific issues (viewport, touch events) that a desktop-only automation suite never catches.\n\nBest practice: run your fast core suite on one representative browser for every commit, and reserve the full cross-browser/device matrix for a scheduled or pre-release run - this balances fast feedback with real-world coverage."
+  },
+  {
+    "id": "KT-AUTO-008",
+    "topic": "Reporting & Dashboards",
+    "keywords": [
+      "automation reporting",
+      "test automation dashboard",
+      "test result reporting"
+    ],
+    "answer": "Good automation reporting turns raw pass/fail results into actionable insight for the whole team - not just QA - showing trends over time, failure categorization, and clear links to logs/screenshots/traces for investigation.\n\nKey elements of a useful dashboard: pass rate trend over time (not just the latest run), flaky-test tracking, execution time trend, and failure grouping by root cause category (app bug, test bug, environment issue) rather than a flat list.\n\nCommon mistakes: reports that only show the latest run's pass/fail count with no historical trend, making it hard to spot a slowly degrading suite, and reports buried in CI logs that non-QA stakeholders never actually look at.\n\nBest practice: surface a simple, visible trend dashboard (even a basic one) somewhere the wider team sees it regularly - visibility drives accountability for both fixing flaky tests and taking automation failures seriously as real signals."
+  },
+  {
+    "id": "KT-AUTO-009",
+    "topic": "Automation Maintenance & Scaling",
+    "keywords": [
+      "automation maintenance",
+      "scaling test automation",
+      "automation suite maintenance"
+    ],
+    "answer": "As an automation suite grows, maintenance becomes the dominant cost - keeping locators current, updating tests for intentional UI/business logic changes, and periodically pruning obsolete or redundant tests.\n\nKey scaling practices: modular, reusable components (shared page objects, fixtures, utility functions) so a single UI change requires updating one place, not dozens of tests, and periodic suite audits to retire tests for removed features or that duplicate coverage elsewhere.\n\nCommon defects/anti-patterns: letting the suite grow indefinitely without pruning, leading to slow, redundant, hard-to-maintain test runs, and treating automation code with lower engineering standards than production code (no code review, no refactoring), which compounds technical debt fast.\n\nBest practice: apply the same code quality discipline to automation code as production code - code review, refactoring, and periodic technical-debt cleanup - since an unmaintained automation suite decays into a liability faster than most teams expect."
+  }
+]

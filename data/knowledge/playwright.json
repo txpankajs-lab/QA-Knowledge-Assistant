@@ -1,0 +1,101 @@
+[
+  {
+    "id": "KT-PW-000",
+    "topic": "Playwright Overview",
+    "keywords": [
+      "playwright overview",
+      "what is playwright",
+      "playwright testing framework"
+    ],
+    "answer": "Playwright is a cross-browser automation framework (Chromium, Firefox, WebKit) from Microsoft, supporting JavaScript/TypeScript, Python, Java, and .NET, built for reliable, fast end-to-end testing.\n\nKey strengths QA should leverage: built-in auto-waiting (no manual sleeps), a single API that works identically across all three browser engines, native support for parallel execution, and a powerful trace viewer for debugging failures after the fact.\n\nBest practice: default to Playwright's own test runner (@playwright/test) rather than bolting it onto another runner, since it comes with parallelization, retries, fixtures, and reporting built in and tuned specifically for Playwright."
+  },
+  {
+    "id": "KT-PW-001",
+    "topic": "Locators & Selectors Best Practices",
+    "keywords": [
+      "playwright locators",
+      "playwright selectors",
+      "locator best practices"
+    ],
+    "answer": "Playwright locators are lazy and auto-retrying - they re-query the DOM at action time rather than caching a stale element reference, which is what makes Playwright far less flaky than older Selenium-style approaches.\n\nBest practice priority order: prefer user-facing, role-based locators (getByRole, getByLabel, getByText) over CSS/XPath, since they're resilient to markup changes and mirror how real users find elements.\n\nCommon defects to avoid in test code: using brittle nth-child/index-based CSS selectors that break when the DOM order shifts, and mixing locator strategies inconsistently across a suite, which makes maintenance harder as the app evolves.\n\nBest practice: add data-testid attributes for elements with no clear role/text (icons, custom widgets) as a stable fallback, reserving it for cases where semantic locators genuinely don't apply."
+  },
+  {
+    "id": "KT-PW-002",
+    "topic": "Auto-Waiting & Assertions",
+    "keywords": [
+      "playwright auto waiting",
+      "playwright assertions",
+      "web-first assertions"
+    ],
+    "answer": "Playwright auto-waits for elements to be actionable (visible, stable, enabled, receiving events) before interacting with them, eliminating most explicit wait/sleep calls that plague older frameworks.\n\nWeb-first assertions (expect(locator).toBeVisible(), toHaveText(), etc.) also auto-retry until the condition is met or a timeout is reached, rather than checking once and failing immediately.\n\nCommon defects in test authoring: adding manual waitForTimeout() calls out of habit, which masks real timing issues and slows the suite; and asserting on a value captured too early, before the UI has finished updating.\n\nBest practice: use web-first assertions everywhere instead of plain equality checks on captured values, and treat any remaining manual timeout as a smell indicating an app synchronization issue worth investigating, not just working around."
+  },
+  {
+    "id": "KT-PW-003",
+    "topic": "Page Object Model with Playwright",
+    "keywords": [
+      "playwright page object model",
+      "pom playwright",
+      "page objects"
+    ],
+    "answer": "The Page Object Model (POM) wraps page-specific locators and actions in dedicated classes, keeping test files focused on business logic ('login', 'add to cart') rather than raw selectors.\n\nIn Playwright, a typical page object exposes locators as readonly properties (defined once in the constructor) and methods for common flows, which the test then composes together.\n\nCommon defects/anti-patterns: page objects that also contain assertions (mixing responsibilities, making objects hard to reuse), and duplicating locator definitions across multiple page objects instead of sharing common components (headers, nav bars) as their own objects.\n\nBest practice: keep assertions in the test file, not the page object - page objects should answer 'what can I do on this page,' while the test decides 'what should be true.'"
+  },
+  {
+    "id": "KT-PW-004",
+    "topic": "Fixtures & Test Setup",
+    "keywords": [
+      "playwright fixtures",
+      "playwright test setup",
+      "playwright hooks"
+    ],
+    "answer": "Playwright's fixture system provides reusable setup/teardown (like a logged-in page, a seeded API client, or test data) that's automatically injected into tests that request it, replacing traditional beforeEach/afterEach chains.\n\nKey benefits: fixtures are composable and lazy (only created if a test actually uses them), scoped per-test by default for isolation, and can depend on other fixtures to build setup chains.\n\nCommon defects: overusing global beforeEach for setup that only some tests need (slowing down the whole suite), and fixtures with hidden side effects that make tests hard to reason about independently.\n\nBest practice: create custom fixtures for cross-cutting setup used across many tests (authenticated session, API context) rather than repeating the same setup code test after test."
+  },
+  {
+    "id": "KT-PW-005",
+    "topic": "API Testing with Playwright",
+    "keywords": [
+      "playwright api testing",
+      "playwright request context"
+    ],
+    "answer": "Playwright includes a built-in APIRequestContext for making HTTP requests directly, letting teams write API tests and UI tests in the same framework and even combine them (e.g., seed data via API, then verify via UI).\n\nKey use cases: validating backend responses independently of the UI, seeding/cleaning up test data quickly via API calls instead of slow UI flows, and asserting on network responses captured during a UI test (page.waitForResponse).\n\nCommon defects in practice: relying purely on UI flows to set up test preconditions (slow and flaky) when an API call would be faster and more reliable, and not asserting on response status/schema, only on downstream UI behavior.\n\nBest practice: use API calls for test data setup/teardown and reserve UI automation for testing the actual user-facing flow under test - this keeps suites faster and more focused."
+  },
+  {
+    "id": "KT-PW-006",
+    "topic": "Visual Regression Testing",
+    "keywords": [
+      "playwright visual testing",
+      "visual regression testing",
+      "screenshot testing playwright"
+    ],
+    "answer": "Playwright supports built-in visual comparison via toHaveScreenshot(), capturing and diffing screenshots against a stored baseline to catch unintended UI changes.\n\nKey scenarios: full-page vs. component-level screenshots, handling dynamic content (timestamps, ads, animations) that would cause false-positive diffs, and cross-browser baseline management since rendering differs slightly per engine.\n\nCommon defects/pitfalls: baselines going stale after legitimate design changes (leading teams to ignore failures), and flaky diffs from unmasked dynamic regions or font-rendering differences between CI and local environments.\n\nBest practice: mask or exclude dynamic regions explicitly, generate baselines in the same environment (e.g., Docker/CI) they'll be compared against, and treat visual test failures as requiring explicit human review before baseline updates - never auto-accept."
+  },
+  {
+    "id": "KT-PW-007",
+    "topic": "Parallel Execution & Sharding",
+    "keywords": [
+      "playwright parallel execution",
+      "playwright sharding",
+      "playwright workers"
+    ],
+    "answer": "Playwright runs test files in parallel across multiple workers by default, and supports sharding (splitting the suite across multiple machines/CI jobs) for large suites.\n\nKey configuration levers: worker count (tuned to available CPU cores), test-level parallelism vs. serial mode for tests that must run in sequence, and shard count for distributing across CI runners.\n\nCommon defects: tests that share mutable state (a shared login account, a shared database record) failing intermittently only when run in parallel, and CI shard configuration not aggregating reports correctly, hiding failures.\n\nBest practice: design tests to be fully independent and idempotent (own test data, own browser context) from day one, since retrofitting parallel-safety onto a suite built for serial execution is far more costly than designing for it upfront."
+  },
+  {
+    "id": "KT-PW-008",
+    "topic": "CI/CD Integration",
+    "keywords": [
+      "playwright ci integration",
+      "playwright github actions",
+      "playwright ci cd"
+    ],
+    "answer": "Playwright integrates into CI/CD pipelines (GitHub Actions, Jenkins, Azure DevOps, GitLab CI) via its CLI, with official Docker images that bundle all three browser engines pre-installed for consistent, reproducible runs.\n\nKey setup considerations: caching browser binaries between runs to speed up pipelines, configuring retries for CI-only flakiness (network variance, resource contention), and publishing HTML/trace reports as CI artifacts for failure investigation.\n\nCommon defects: CI runs behaving differently from local runs due to missing browser dependencies or different viewport/headless defaults, and no artifact retention, making failed-run debugging impossible after the fact.\n\nBest practice: use the official Playwright Docker image in CI to eliminate environment drift, and always publish the trace/HTML report as a build artifact so failures can be debugged without needing to reproduce locally."
+  },
+  {
+    "id": "KT-PW-009",
+    "topic": "Debugging & Trace Viewer",
+    "keywords": [
+      "playwright trace viewer",
+      "playwright debugging",
+      "playwright codegen"
+    ],
+    "answer": "Playwright's Trace Viewer records a full timeline of a test run (DOM snapshots, network requests, console logs, screenshots per action) that can be replayed after the fact - especially valuable for debugging CI-only failures that can't be easily reproduced locally.\n\nOther debugging tools: the Playwright Inspector for step-through debugging, codegen for recording actions into a starting test script, and headed/slow-mo modes for visually watching a test run.\n\nCommon defects in practice: teams not enabling trace capture on CI (only 'on-first-retry' or always-on for failed tests), losing the exact information needed to diagnose intermittent failures.\n\nBest practice: configure trace capture to 'retain-on-failure' (or on-first-retry) in CI so every failing run automatically produces a replayable trace, turning flaky-test investigation from guesswork into a five-minute replay session."
+  }
+]

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "KT-API-000",
+    "topic": "API Testing Overview",
+    "keywords": [
+      "api testing overview",
+      "what is api testing",
+      "api qa"
+    ],
+    "answer": "API testing validates the business logic, data contracts, and integration layer of a system directly at the API level, independent of any UI - typically faster, more stable, and catching issues earlier than UI testing.\n\nKey layers tested: functional correctness (does the endpoint do what it should), data validation (request/response schema and types), error handling, security (auth, injection, rate limits), and performance under load.\n\nBest practice: shift API testing as early as possible in the pipeline (ideally alongside development, via contract tests) since API bugs caught pre-UI are dramatically cheaper to fix than the same bug discovered through end-to-end UI testing."
+  },
+  {
+    "id": "KT-API-001",
+    "topic": "HTTP Methods & Status Codes",
+    "keywords": [
+      "http methods testing",
+      "status codes testing",
+      "rest api basics"
+    ],
+    "answer": "REST APIs use HTTP methods with specific semantics: GET (retrieve, no side effects), POST (create), PUT (full update/replace), PATCH (partial update), and DELETE (remove) - testing should verify each method behaves according to its contract, not just 'returns success.'\n\nStatus codes carry meaning testers must validate precisely: 2xx for success (200 OK, 201 Created, 204 No Content), 4xx for client errors (400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict), and 5xx for server errors.\n\nCommon defects: endpoints returning 200 for actual failures (masking errors from monitoring/clients), incorrect status codes for validation failures (500 instead of 400), and GET requests that have side effects (violating REST idempotency expectations).\n\nBest practice: explicitly test that idempotent methods (GET, PUT, DELETE) are truly idempotent - calling them multiple times should produce the same end state, which is a frequent source of subtle backend bugs."
+  },
+  {
+    "id": "KT-API-002",
+    "topic": "Authentication & Authorization Testing",
+    "keywords": [
+      "api authentication testing",
+      "api authorization testing",
+      "oauth testing",
+      "jwt testing"
+    ],
+    "answer": "Authentication testing validates identity verification (who is the caller) - API keys, OAuth 2.0 tokens, JWTs - while authorization testing validates permissions (what the authenticated caller is allowed to do).\n\nKey scenarios: token expiry and refresh flows, testing with expired/malformed/missing tokens, and role-based access control (a low-privilege user attempting a high-privilege endpoint should be rejected, not just hidden in the UI).\n\nCommon defects: authorization enforced only in the UI while the API endpoint itself accepts unauthorized requests, tokens not properly invalidated on logout, and overly permissive error messages that leak whether a resource exists to unauthorized callers.\n\nBest practice: always test authorization at the API layer directly (bypassing the UI) since UI-only restrictions are trivially bypassed by anyone calling the API directly - this is one of the most common real-world API security gaps."
+  },
+  {
+    "id": "KT-API-003",
+    "topic": "Request/Response Schema Validation",
+    "keywords": [
+      "api schema validation",
+      "request response validation",
+      "json schema testing"
+    ],
+    "answer": "Schema validation testing verifies that requests and responses conform to their defined contract (OpenAPI/Swagger spec, JSON Schema) - correct field names, types, required fields, and value constraints.\n\nKey scenarios: sending requests with missing required fields, wrong data types (string instead of number), and extra/unexpected fields, then verifying the API responds predictably (clear validation error vs. silent acceptance or crash).\n\nCommon defects: APIs silently ignoring invalid fields instead of rejecting them, inconsistent field naming/casing between documented spec and actual implementation, and nullable fields not handled consistently across endpoints.\n\nBest practice: automate schema validation as part of every API test (validate the actual response against the OpenAPI spec programmatically) rather than manually eyeballing responses - this catches contract drift immediately when the API changes."
+  },
+  {
+    "id": "KT-API-004",
+    "topic": "Contract Testing",
+    "keywords": [
+      "contract testing",
+      "consumer driven contract testing",
+      "pact testing"
+    ],
+    "answer": "Contract testing validates that a service (provider) and its consumers agree on the shape of their interaction, catching breaking changes before they reach integration or production - especially valuable in microservices architectures with many independent teams.\n\nConsumer-driven contract testing (e.g., using Pact) has the consumer define expected interactions as a contract, which the provider then verifies against in its own CI pipeline, decoupling the two teams' release cycles.\n\nCommon defects avoided by contract testing: a provider team unknowingly breaking a field a consumer depends on, and integration issues only being caught in expensive, slow end-to-end environments rather than in fast, isolated CI runs.\n\nBest practice: introduce contract testing at team boundaries (services owned by different teams) first, where communication overhead is highest and breaking changes are most costly to discover late."
+  },
+  {
+    "id": "KT-API-005",
+    "topic": "Error Handling Testing",
+    "keywords": [
+      "api error handling testing",
+      "error response testing"
+    ],
+    "answer": "Error handling testing validates that APIs fail gracefully and informatively - consistent error response structure, appropriate status codes, and actionable messages, without leaking internal implementation details.\n\nKey scenarios: malformed requests, downstream dependency failures (what happens when a database or third-party API the service depends on is down), and concurrent/conflicting requests (two updates to the same resource at once).\n\nCommon defects: inconsistent error response formats across different endpoints (making client-side error handling brittle), stack traces or internal paths leaking in production error responses (a security risk), and generic 500 errors that give clients no actionable information.\n\nBest practice: standardize a single error response schema across the entire API surface (error code, human-readable message, optional details) and test that every endpoint follows it consistently, not just the happy-path endpoints."
+  },
+  {
+    "id": "KT-API-006",
+    "topic": "Rate Limiting & Throttling Testing",
+    "keywords": [
+      "rate limiting testing",
+      "throttling testing api",
+      "api quota testing"
+    ],
+    "answer": "Rate limiting testing validates that APIs correctly enforce request quotas to protect backend resources and ensure fair usage, typically communicated via headers (X-RateLimit-Remaining, Retry-After) and a 429 Too Many Requests status.\n\nKey scenarios: verifying the limit triggers at exactly the configured threshold, checking the reset window behaves correctly, and confirming rate-limit headers are accurate and present on both successful and throttled responses.\n\nCommon defects: rate limits not resetting correctly (permanently locking out a client), limits applied inconsistently across API gateway vs. backend service layers, and no clear client guidance (missing Retry-After header) on when to retry.\n\nBest practice: test rate limiting from the client's perspective end-to-end - can a well-behaved client that respects Retry-After successfully recover, not just 'does the API return 429 eventually.'"
+  },
+  {
+    "id": "KT-API-007",
+    "topic": "API Security Testing",
+    "keywords": [
+      "api security testing",
+      "owasp api security",
+      "api vulnerability testing"
+    ],
+    "answer": "API security testing covers the OWASP API Security Top 10 categories relevant to QA: broken object-level authorization (BOLA - accessing another user's data by changing an ID), excessive data exposure (returning more fields than the client needs), and injection vulnerabilities (SQL/NoSQL/command injection via input fields).\n\nKey scenarios: attempting to access/modify another user's resources by manipulating IDs in the URL/body, sending malicious payloads in input fields, and checking whether responses over-expose internal fields (passwords, internal IDs) not needed by the client.\n\nCommon defects: BOLA vulnerabilities where object ownership isn't verified server-side (a very common and high-severity real-world API flaw), and mass-assignment bugs where a client can set fields they shouldn't (e.g., isAdmin) via the request body.\n\nBest practice: make BOLA/object-ownership testing (swap an ID in an authenticated request to try accessing another user's data) a mandatory check on every resource-owning endpoint, since it's consistently one of the most common and damaging API vulnerabilities found in production."
+  },
+  {
+    "id": "KT-API-008",
+    "topic": "GraphQL Testing",
+    "keywords": [
+      "graphql testing",
+      "graphql api testing"
+    ],
+    "answer": "GraphQL testing differs from REST testing since clients define exactly which fields they want in a single query/mutation, shifting some validation responsibility - testers must verify the schema itself, resolver logic, and query complexity limits.\n\nKey scenarios: testing deeply nested queries for performance/DoS risk (query depth and complexity limiting), verifying field-level authorization (a field returning data the requester shouldn't see even if the parent object is accessible), and testing partial-failure responses (some fields succeed, others error).\n\nCommon defects: missing query depth/complexity limits allowing a single malicious query to overload the server, field-level authorization gaps (object-level checks exist but individual sensitive fields aren't protected), and N+1 query performance issues in resolvers.\n\nBest practice: specifically test query complexity/depth limiting as a security control, not just a performance optimization - an unbounded nested query is a realistic denial-of-service vector unique to GraphQL APIs."
+  },
+  {
+    "id": "KT-API-009",
+    "topic": "Webhook Testing",
+    "keywords": [
+      "webhook testing",
+      "webhook api testing",
+      "callback testing"
+    ],
+    "answer": "Webhook testing validates outbound event notifications a system sends to external endpoints (payment confirmations, status updates) - testing here is inherently asynchronous and requires a receiving endpoint to capture and verify the callback.\n\nKey scenarios: verifying webhook payload structure and signature/authentication (so receivers can trust the source), retry behavior when the receiving endpoint is down or slow, and idempotency (the same event shouldn't be processed twice if delivered more than once).\n\nCommon defects: no retry/backoff strategy causing lost events when a receiver is briefly unavailable, missing or unverifiable payload signatures (a security gap letting anyone spoof webhook calls), and duplicate event delivery without idempotency keys causing double-processing on the receiver side.\n\nBest practice: use a webhook-capturing test tool (a mock receiving endpoint you control) to assert on exact payload content and timing, and always test the retry/failure path, not just successful first-attempt delivery."
+  }
+]

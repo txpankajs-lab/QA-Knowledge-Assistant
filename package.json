@@ -1,0 +1,22 @@
+{
+  "name": "qa-knowledge-assistant",
+  "version": "1.0.0",
+  "description": "Internal AI-powered QA Knowledge Assistant / Copilot - searches and reasons over JSON knowledge files (Gaming, OTT, Playwright, API, SQL, Automation, QA Process).",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

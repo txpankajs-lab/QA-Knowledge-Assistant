@@ -1,0 +1,104 @@
+[
+  {
+    "id": "KT-SQL-000",
+    "topic": "SQL for QA Overview",
+    "keywords": [
+      "sql for qa overview",
+      "why qa needs sql",
+      "database testing basics"
+    ],
+    "answer": "SQL is a core QA skill for verifying data correctness directly at the source of truth - confirming that what the UI/API displays actually matches what's stored, and validating backend logic that never surfaces visibly in the UI.\n\nTypical QA use cases: verifying data after a UI action (did the record actually get created/updated/deleted correctly), setting up test data quickly via direct inserts, and investigating production defects by querying real data.\n\nBest practice: always treat the database as the ground truth when a UI/API result looks suspicious - querying directly removes any doubt about whether a bug is in the display layer, the API layer, or the actual data."
+  },
+  {
+    "id": "KT-SQL-001",
+    "topic": "Joins (Inner, Left, Right, Full)",
+    "keywords": [
+      "sql joins",
+      "inner join",
+      "left join",
+      "right join",
+      "full outer join"
+    ],
+    "answer": "Joins combine rows from multiple tables based on a related column - INNER JOIN returns only matching rows in both tables, LEFT JOIN returns all rows from the left table plus matches from the right (NULLs where no match), RIGHT JOIN is the mirror of LEFT, and FULL OUTER JOIN returns all rows from both sides.\n\nFor QA, LEFT JOIN is especially useful for finding orphaned/missing data - e.g., LEFT JOIN orders to customers and filtering WHERE customer.id IS NULL surfaces orders with no valid customer link, a common data-integrity bug.\n\nCommon mistakes: using INNER JOIN when LEFT JOIN was needed (silently dropping rows with no match, hiding exactly the gap you were trying to find), and joining on the wrong key causing a fan-out (duplicate rows) that skews any aggregate counts.\n\nBest practice: when validating data integrity, default to LEFT JOIN with a NULL check on the joined table's key - it's the standard pattern for finding 'missing relationship' bugs."
+  },
+  {
+    "id": "KT-SQL-002",
+    "topic": "Data Validation Queries",
+    "keywords": [
+      "data validation queries",
+      "duplicate check query",
+      "row count validation"
+    ],
+    "answer": "Data validation queries are the QA workhorse for confirming data integrity: row counts before/after a migration or ETL job, duplicate detection, and null/constraint checks on fields that should always be populated.\n\nCommon patterns: COUNT(*) with GROUP BY and HAVING COUNT(*) > 1 to find duplicates on a key that should be unique, COUNT(*) comparisons between source and target tables after a migration, and WHERE column IS NULL checks on required fields.\n\nCommon defects these queries catch: duplicate records from a retried/non-idempotent process, silent row loss during ETL/migration (source and target counts don't match), and required fields left NULL due to an application bug bypassing validation.\n\nBest practice: build a small library of reusable validation queries for your domain (duplicate checks, orphan checks, null checks on critical fields) and run them as part of every migration or major data-affecting release, not just ad hoc when something looks wrong."
+  },
+  {
+    "id": "KT-SQL-003",
+    "topic": "ETL Testing",
+    "keywords": [
+      "etl testing",
+      "data pipeline testing",
+      "extract transform load testing"
+    ],
+    "answer": "ETL (Extract, Transform, Load) testing validates that data moving between systems - extracted from a source, transformed per business rules, and loaded into a target - remains accurate and complete at every stage.\n\nKey scenarios: source-to-target row count reconciliation, field-level transformation logic verification (e.g., currency conversion, date format changes, aggregations), and testing incremental/delta loads alongside full loads.\n\nCommon defects: transformation logic silently dropping or miscalculating records at the boundary (e.g., off-by-one date range bugs in incremental loads), duplicate loads from non-idempotent pipeline reruns, and truncation/type-mismatch data loss when target column types don't match source precision.\n\nBest practice: test the transformation layer with deliberately edge-case source data (nulls, extreme values, special characters, boundary dates) since ETL bugs cluster heavily around data edge cases that clean sample/test data won't expose."
+  },
+  {
+    "id": "KT-SQL-004",
+    "topic": "Database Testing Strategy",
+    "keywords": [
+      "database testing strategy",
+      "backend data testing",
+      "db testing approach"
+    ],
+    "answer": "A database testing strategy covers three layers: schema/structure validation (correct tables, constraints, keys), data validation (is the data itself correct and consistent), and stored logic validation (procedures, triggers, views behave correctly).\n\nKey focus areas: referential integrity (foreign keys enforced, no orphaned records), constraint enforcement (unique, not-null, check constraints actually reject bad data), and data consistency across denormalized/cached copies of the same data.\n\nCommon defects: application-level validation that isn't backed by database constraints (so a bug or direct DB write can still create invalid data), and triggers/procedures with untested edge-case logic that only surface in production.\n\nBest practice: never rely solely on application-layer validation for critical data integrity rules - pair it with database constraints as a safety net, and specifically test what happens when that safety net is the only thing standing between bad data and the database."
+  },
+  {
+    "id": "KT-SQL-005",
+    "topic": "Stored Procedures & Views Testing",
+    "keywords": [
+      "stored procedure testing",
+      "sql view testing",
+      "database procedure testing"
+    ],
+    "answer": "Stored procedure testing validates encapsulated business logic living in the database itself, which is easy to overlook since it doesn't appear in application code reviews but directly affects application behavior.\n\nKey scenarios: testing procedures with boundary and invalid inputs (not just the happy path), verifying transaction handling within procedures (proper commit/rollback on error), and checking views return correct data as underlying table schemas evolve.\n\nCommon defects: procedures that don't roll back partial changes on error (leaving data in an inconsistent state), views silently breaking or returning stale-looking results after a column rename in an underlying table, and hardcoded values/assumptions in procedures that don't hold as data grows.\n\nBest practice: treat stored procedures as first-class testable units with their own dedicated test cases, not as untested 'black box' logic just because they live outside the application codebase."
+  },
+  {
+    "id": "KT-SQL-006",
+    "topic": "Transactions & ACID Properties",
+    "keywords": [
+      "sql transactions testing",
+      "acid properties testing",
+      "transaction testing"
+    ],
+    "answer": "ACID properties (Atomicity, Consistency, Isolation, Durability) define reliable transaction behavior - QA should specifically test that multi-step operations either fully complete or fully roll back, with no partial state visible to other users.\n\nKey scenarios: forcing a failure mid-transaction (simulating a crash or error after step 2 of a 3-step operation) and verifying full rollback, and testing concurrent transactions on the same data for correct isolation (no dirty reads, no lost updates).\n\nCommon defects: partial commits leaving orphaned or inconsistent data after a mid-process failure, race conditions where two concurrent updates overwrite each other silently (lost update problem), and isolation level misconfigurations causing one transaction to see another's uncommitted changes.\n\nBest practice: specifically design tests around concurrent access to the same record (two users editing/purchasing simultaneously) since isolation bugs almost never surface in single-user manual testing but are common in production under real concurrent load."
+  },
+  {
+    "id": "KT-SQL-007",
+    "topic": "Indexes & Query Performance Basics for QA",
+    "keywords": [
+      "sql index testing",
+      "query performance testing",
+      "slow query testing"
+    ],
+    "answer": "While deep performance tuning is usually a DBA/dev task, QA benefits from understanding indexes to recognize and report performance regressions - an index is a lookup structure that speeds up queries on specific columns at the cost of extra write overhead.\n\nKey QA-relevant scenarios: flagging queries/pages that get noticeably slower as data volume grows (often an indication of a missing index on a filtered/joined column), and using EXPLAIN/query plans to understand why a specific query is slow when investigating a performance defect.\n\nCommon defects: features that perform fine in a small test dataset but degrade badly at production data volume (missing index on a growing table), and over-indexing that slows down writes without QA realizing the tradeoff.\n\nBest practice: performance-test data-heavy features against a dataset sized realistically close to production volume, not just a small QA sample - many indexing gaps only become visible past a certain data volume threshold."
+  },
+  {
+    "id": "KT-SQL-008",
+    "topic": "NoSQL vs SQL Testing Considerations",
+    "keywords": [
+      "nosql testing",
+      "sql vs nosql testing",
+      "mongodb testing considerations"
+    ],
+    "answer": "NoSQL databases (MongoDB, DynamoDB, Cassandra) trade strict relational consistency/schema enforcement for flexibility and horizontal scale, which shifts QA's focus from schema/constraint validation toward application-level data consistency checks.\n\nKey scenarios: testing eventual consistency behavior (does a write become visible to all readers within the expected window, especially in distributed/replicated setups), schema flexibility risks (documents in the same collection having inconsistent structure over time), and denormalized data staying in sync across duplicated copies.\n\nCommon defects: application code assuming immediate consistency in a system that's only eventually consistent (a read-after-write race condition), and schema drift going undetected since NoSQL doesn't enforce structure the way SQL does.\n\nBest practice: explicitly test read-after-write scenarios under realistic replication lag, and build data-validation queries (schema shape checks) even without database-enforced schema, since NoSQL's flexibility is exactly what makes silent data-shape drift easy to miss."
+  },
+  {
+    "id": "KT-SQL-009",
+    "topic": "Common QA SQL Query Patterns",
+    "keywords": [
+      "common sql queries for qa",
+      "useful sql queries qa",
+      "sql query patterns testing"
+    ],
+    "answer": "A handful of query patterns cover most day-to-day QA data verification needs: finding duplicates (GROUP BY + HAVING COUNT > 1), finding orphaned records (LEFT JOIN + NULL check), comparing counts across environments/tables, and spot-checking recent records (ORDER BY created_at DESC LIMIT N) after a test action.\n\nOther frequently useful patterns: aggregate validation (SUM/AVG/COUNT matching expected business totals, e.g., verifying an invoice total against its line items), and date-range filtering to isolate records affected by a specific release or migration window.\n\nBest practice: keep a personal or team-shared library of these query templates parameterized for your schema - having them ready to adapt on the spot dramatically speeds up both test data setup and production defect investigation."
+  }
+]

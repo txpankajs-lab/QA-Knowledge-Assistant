@@ -1,0 +1,101 @@
+[
+  {
+    "id": "KT-QAP-000",
+    "topic": "SDLC vs STLC",
+    "keywords": [
+      "sdlc vs stlc",
+      "software development lifecycle vs testing lifecycle",
+      "stlc phases"
+    ],
+    "answer": "SDLC (Software Development Life Cycle) covers the full journey of building software - requirements, design, development, testing, deployment, maintenance - while STLC (Software Testing Life Cycle) is the testing-specific sub-process running alongside it.\n\nSTLC phases: requirement analysis (understanding what's testable), test planning, test case design, test environment setup, test execution, and test closure/reporting - each phase produces artifacts (test plan, test cases, defect reports) that feed the next.\n\nBest practice: start STLC activities (requirement analysis, test planning) in parallel with early SDLC phases rather than waiting for development to finish - shift-left testing catches ambiguous or untestable requirements before they become expensive late-stage defects."
+  },
+  {
+    "id": "KT-QAP-001",
+    "topic": "Test Plan vs Test Strategy",
+    "keywords": [
+      "test plan vs test strategy",
+      "difference test plan test strategy"
+    ],
+    "answer": "A test strategy is a high-level, typically organization- or project-wide document defining the overall testing approach - scope, methodologies, tools, and risk priorities - that rarely changes across releases.\n\nA test plan is a more tactical, release/project-specific document derived from the strategy - detailing what will be tested in this specific cycle, by whom, with what schedule, environment, and entry/exit criteria.\n\nCommon confusion: teams conflating the two or skipping the strategy entirely, leading to inconsistent testing approaches across different releases or teams within the same organization.\n\nBest practice: maintain the strategy as a living but infrequently-updated reference document, and generate each release's test plan from it - this keeps day-to-day planning fast while preserving a consistent, considered overall approach."
+  },
+  {
+    "id": "KT-QAP-002",
+    "topic": "Defect Lifecycle",
+    "keywords": [
+      "defect lifecycle",
+      "bug lifecycle",
+      "defect states"
+    ],
+    "answer": "The defect lifecycle tracks a bug from discovery to closure through defined states: New (reported), Assigned, In Progress (being fixed), Fixed, Retest (QA verifying the fix), Reopened (if verification fails), and Closed (verified and done) - with Rejected/Duplicate/Deferred as common alternate paths.\n\nKey process disciplines: clear severity (impact of the bug) vs. priority (urgency to fix) classification, since these are independent dimensions often confused, and complete reproduction steps/evidence at creation time to avoid wasted back-and-forth.\n\nCommon defects in the process itself: bugs sitting in 'Assigned' with no owner accountability, and reopened bugs not being tracked separately from new ones, hiding a pattern of fixes that don't actually resolve the root cause.\n\nBest practice: track reopen rate as a quality metric for your fix process - a high reopen rate signals fixes aren't being verified thoroughly or root causes aren't being properly addressed, not just that bugs are 'being found.'"
+  },
+  {
+    "id": "KT-QAP-003",
+    "topic": "Risk-Based Testing",
+    "keywords": [
+      "risk based testing",
+      "risk based test prioritization"
+    ],
+    "answer": "Risk-based testing prioritizes test coverage and effort based on the likelihood and impact of failure in each area, rather than attempting equal-depth coverage everywhere - essential when time/resources can't cover every possible scenario exhaustively.\n\nKey process: identify features/areas by business criticality and technical complexity/change frequency, score them (e.g., high/medium/low likelihood x impact), and allocate deeper testing (more scenarios, more automation investment) to the highest-risk areas first.\n\nCommon mistakes: treating all features as equally important regardless of actual usage or business impact, and risk assessments done once at project start and never revisited as the application and its usage patterns evolve.\n\nBest practice: revisit risk assessments each release cycle using real signals (production incident history, usage analytics, recent code churn) rather than relying purely on initial assumptions from months or years earlier."
+  },
+  {
+    "id": "KT-QAP-004",
+    "topic": "Entry & Exit Criteria",
+    "keywords": [
+      "entry exit criteria testing",
+      "test phase criteria"
+    ],
+    "answer": "Entry criteria define the minimum conditions required before testing can begin (e.g., build deployed to test environment, smoke test passed, test data available), preventing wasted effort testing an unstable build.\n\nExit criteria define when testing for a phase/release is considered complete (e.g., planned test cases executed, no open critical/high defects, coverage targets met), providing an objective basis for release readiness decisions rather than a subjective 'feels done.'\n\nCommon defects in process: teams skipping entry criteria under release pressure, leading to wasted testing cycles on an unstable build, and exit criteria that are vague or unmeasurable ('testing is mostly complete'), making go/no-go decisions inconsistent.\n\nBest practice: make exit criteria specific and measurable (exact defect severity thresholds, exact coverage percentage) and get them agreed upon by stakeholders before the cycle starts, not negotiated under pressure at release time."
+  },
+  {
+    "id": "KT-QAP-005",
+    "topic": "Test Case Design Techniques",
+    "keywords": [
+      "test case design techniques",
+      "boundary value analysis",
+      "equivalence partitioning",
+      "decision table testing"
+    ],
+    "answer": "Structured test design techniques help maximize defect-finding coverage with a manageable number of test cases: Equivalence Partitioning (grouping inputs into classes expected to behave the same, testing one representative per class), Boundary Value Analysis (testing at and just around the edges of valid ranges, where bugs cluster), and Decision Tables (systematically covering combinations of business rule conditions).\n\nOther useful techniques: state transition testing (for systems with defined states/workflows, like an order status), and pairwise testing (covering all pairs of parameter combinations efficiently when full combinatorial testing is impractical).\n\nCommon mistakes: writing test cases purely from intuition/experience without applying any structured technique, leading to uneven coverage - lots of redundant happy-path cases and gaps at actual risk boundaries.\n\nBest practice: apply boundary value analysis by default to any field with a defined valid range (age, quantity, date) - it consistently finds a disproportionate share of real defects relative to the small number of extra test cases it requires."
+  },
+  {
+    "id": "KT-QAP-006",
+    "topic": "Agile QA Practices",
+    "keywords": [
+      "agile qa practices",
+      "qa in agile",
+      "scrum testing",
+      "sprint testing"
+    ],
+    "answer": "Agile QA embeds testing throughout the sprint rather than as a separate phase at the end - testers participate in story refinement (clarifying acceptance criteria and edge cases before development starts), test in parallel with development, and automate regression continuously.\n\nKey practices: writing clear, testable acceptance criteria collaboratively with product/dev during refinement, maintaining a 'definition of done' that explicitly includes testing completion (not just 'code merged'), and keeping regression automation current within the sprint rather than deferring it.\n\nCommon pitfalls: testing being squeezed entirely into the last day or two of a sprint (mini-waterfall inside an agile wrapper), and acceptance criteria being too vague to actually test against, discovered only after development is 'done.'\n\nBest practice: get testers involved in story refinement/planning before development starts, not after - this is the single highest-leverage agile QA practice, since it catches ambiguous or missing requirements when they're cheapest to fix."
+  },
+  {
+    "id": "KT-QAP-007",
+    "topic": "QA Metrics & KPIs",
+    "keywords": [
+      "qa metrics",
+      "qa kpis",
+      "quality metrics testing"
+    ],
+    "answer": "Useful QA metrics fall into a few categories: process health (defect density, defect leakage/escape rate to production, test execution progress), quality trend (defects found per release over time, severity distribution), and efficiency (automation coverage, average time to detect/fix a defect).\n\nKey principle: metrics should drive decisions and conversations, not just populate a dashboard - defect escape rate, for example, should prompt root-cause discussion about which test phase should have caught an escaped bug.\n\nCommon mistakes: tracking vanity metrics (raw test case count, raw bug count) that can be gamed and don't reflect real quality, and metrics reported without context (a spike in defects found could mean better testing OR a worse build - the metric alone doesn't say which).\n\nBest practice: pair every quantitative metric with enough context to interpret it correctly, and focus primarily on trend over time rather than single-release snapshots, since quality signals are far more meaningful as trends."
+  },
+  {
+    "id": "KT-QAP-008",
+    "topic": "User Acceptance Testing (UAT)",
+    "keywords": [
+      "uat testing",
+      "user acceptance testing",
+      "uat process"
+    ],
+    "answer": "UAT is the final validation phase where actual business users or client stakeholders verify the system meets real-world business needs, distinct from QA's functional/technical testing that happens earlier in the cycle.\n\nKey process elements: UAT test scenarios derived from real business workflows (not technical test cases), a clearly scoped and time-boxed UAT window, and a formal sign-off process that unblocks release.\n\nCommon pitfalls: UAT scenarios that are really just a repeat of QA's functional test cases rather than genuine business-workflow validation, and UAT feedback arriving too late to action meaningfully if QA's own testing wasn't already solid going in.\n\nBest practice: treat UAT as validating business fit and usability, not as a substitute for thorough QA functional testing beforehand - UAT participants should be encountering a build that's already technically solid, not finding basic functional bugs."
+  },
+  {
+    "id": "KT-QAP-009",
+    "topic": "Test Review & Peer Review Process",
+    "keywords": [
+      "test case review process",
+      "peer review testing",
+      "test review process"
+    ],
+    "answer": "Test review processes (peer review of test cases, test plans, and automation code) catch gaps and quality issues before execution, similar in spirit to code review for development.\n\nKey elements: reviewing test cases for coverage gaps (missing negative/edge cases, not just happy path), clarity (can someone else execute this test case without asking questions), and traceability back to requirements/acceptance criteria.\n\nCommon pitfalls: reviews treated as a rubber-stamp formality rather than genuine scrutiny, and no traceability matrix linking test cases back to requirements, making coverage gaps hard to spot until a defect slips through.\n\nBest practice: maintain a lightweight requirement-to-test-case traceability matrix and review it specifically for gaps before execution begins - this is one of the most effective ways to catch 'we forgot to test that' before it becomes a production incident."
+  }
+]

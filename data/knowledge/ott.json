@@ -1,0 +1,109 @@
+[
+  {
+    "id": "KT-OTT-000",
+    "topic": "OTT Testing Overview",
+    "keywords": [
+      "ott testing overview",
+      "ott qa",
+      "streaming testing",
+      "what is ott testing"
+    ],
+    "answer": "OTT (Over-The-Top) testing validates video streaming platforms delivered directly over the internet - Netflix-style apps, sports/live streaming, and VOD libraries - across devices, networks, and content types.\n\nUnlike typical web/app QA, OTT testing adds video-specific dimensions: playback quality, adaptive bitrate switching, DRM licensing, subtitle sync, ad insertion, and live-latency, all of which must be validated across a wide device matrix (Smart TVs, streaming sticks, mobile, web, consoles).\n\nBest practice: build a risk-based device/network matrix first (top devices by usage, common network tiers) rather than trying to cover every device equally - playback and DRM bugs are highly device/firmware specific."
+  },
+  {
+    "id": "KT-OTT-001",
+    "topic": "Video Playback Testing",
+    "keywords": [
+      "video playback testing",
+      "playback testing ott",
+      "video player testing"
+    ],
+    "answer": "Playback testing validates that video starts, plays, pauses, seeks, and stops correctly across content types (VOD, live, trailers) and player states.\n\nKey scenarios: cold start playback time, seek/scrub accuracy (especially near start/end of content), resume-from-last-position across sessions and devices, and playback behavior when interrupted (call, notification, app backgrounding).\n\nCommon defects: black screen or frozen frame on start, audio/video drift after seeking, and resume position not syncing across devices for the same account.\n\nBest practice: always test playback resume across a device switch (start on mobile, resume on TV) since cross-device continuity is a frequent real-world usage pattern and common bug source."
+  },
+  {
+    "id": "KT-OTT-002",
+    "topic": "Adaptive Bitrate (ABR) Testing",
+    "keywords": [
+      "adaptive bitrate testing",
+      "abr testing",
+      "bitrate switching testing",
+      "hls dash testing"
+    ],
+    "answer": "ABR testing validates that the player switches video quality (bitrate/resolution) smoothly based on available bandwidth, using protocols like HLS or DASH with multiple quality renditions.\n\nKey scenarios: simulated bandwidth drops and recoveries mid-playback, verifying the player selects an appropriate starting bitrate, and checking for visible quality oscillation ('flip-flopping') under fluctuating network conditions.\n\nCommon defects: buffering/rebuffering during quality switches, the player getting stuck on the lowest quality even after bandwidth recovers, and stalls when a specific bitrate rendition is missing or corrupted.\n\nBest practice: use network-shaping tools to script realistic bandwidth curves (gradual degradation, sudden drop, recovery) rather than only testing on a stable office network."
+  },
+  {
+    "id": "KT-OTT-003",
+    "topic": "DRM & Content Protection Testing",
+    "keywords": [
+      "drm testing",
+      "content protection testing",
+      "widevine testing",
+      "fairplay testing",
+      "playready testing"
+    ],
+    "answer": "DRM (Digital Rights Management) testing validates that protected content only plays for authorized, licensed users, using systems like Widevine (Android/Chrome), FairPlay (Apple), and PlayReady (Windows/Xbox).\n\nKey scenarios: license acquisition and renewal, offline/downloaded content license expiry, device revocation handling, and behavior when a license server is temporarily unreachable.\n\nCommon defects: playback failing silently when license acquisition fails, expired offline content still playing (a compliance risk), and inconsistent DRM behavior across the three major DRM systems on different platforms.\n\nBest practice: test DRM failure paths explicitly (expired license, revoked device, no network) - these edge cases are rarely exercised in happy-path testing but are exactly what content licensing partners audit for."
+  },
+  {
+    "id": "KT-OTT-004",
+    "topic": "Subtitles & Closed Captions Testing",
+    "keywords": [
+      "subtitle testing",
+      "closed captions testing",
+      "cc testing ott"
+    ],
+    "answer": "Subtitle/caption testing validates that text tracks display accurately, in sync with audio, and with correct styling across all supported languages and formats (SRT, VTT, TTML).\n\nKey scenarios: subtitle timing sync during seek/scrub, toggling captions on/off mid-playback, multiple audio+subtitle language combinations, and styling on different screen sizes (readability on TV vs. mobile).\n\nCommon defects: subtitles drifting out of sync after a seek, missing or mismatched language tracks, and captions overlapping on-screen UI elements or burned-in text.\n\nBest practice: verify subtitle-audio sync at multiple points in long-form content (start, middle, after a seek) since drift often accumulates or resets unpredictably rather than being a uniform offset."
+  },
+  {
+    "id": "KT-OTT-005",
+    "topic": "Multi-Device & Platform Testing",
+    "keywords": [
+      "multi device testing ott",
+      "smart tv testing",
+      "roku testing",
+      "firetv testing",
+      "cross platform ott testing"
+    ],
+    "answer": "OTT apps typically ship across a wide platform matrix - Smart TVs (Samsung Tizen, LG webOS), streaming devices (Roku, Fire TV, Apple TV, Chromecast), mobile (iOS/Android), web browsers, and game consoles - each with different remote/input models and hardware constraints.\n\nKey scenarios: navigation using D-pad/remote (no mouse/touch), app performance on lower-end TV hardware, and platform-specific certification requirements (each TV/device platform runs its own app store review).\n\nCommon defects: focus/navigation traps where the remote cursor gets stuck, memory-constrained crashes on older TV hardware, and platform-specific UI elements (parental controls, casting) missing on certain devices.\n\nBest practice: prioritize your device matrix by actual viewer analytics (which devices your audience really uses) rather than testing every device equally, since TV hardware fragmentation makes full coverage impractical."
+  },
+  {
+    "id": "KT-OTT-006",
+    "topic": "Server-Side Ad Insertion (SSAI) & Ad Testing",
+    "keywords": [
+      "ssai testing",
+      "ad insertion testing",
+      "ott ad testing",
+      "server side ad insertion"
+    ],
+    "answer": "Ad testing validates that advertisements are inserted, tracked, and skipped/blocked correctly within OTT streams, using either server-side (SSAI - ads stitched into the stream) or client-side ad insertion.\n\nKey scenarios: ad break timing accuracy, seamless transition between content and ad (no black frame/buffering), ad tracking pixel/beacon firing (impression, quartile, completion events), and behavior when a seek lands inside an ad break.\n\nCommon defects: ad breaks playing at the wrong timestamp, duplicate or missing tracking beacons (directly affecting ad revenue reporting), and users able to skip mandatory pre-roll/mid-roll ads via seek exploits.\n\nBest practice: validate ad tracking beacons with a real network-inspection tool during test passes, not just visual confirmation that an ad played - beacon accuracy is what advertisers and revenue reporting actually depend on."
+  },
+  {
+    "id": "KT-OTT-007",
+    "topic": "Live Streaming & Latency Testing",
+    "keywords": [
+      "live streaming testing",
+      "live latency testing ott",
+      "sports streaming testing"
+    ],
+    "answer": "Live streaming testing validates that live events (sports, news) stream with acceptable end-to-end latency and stay in sync with the real-world event, which is especially critical for live sports where score/graphics overlays must match the broadcast.\n\nKey scenarios: measuring glass-to-glass latency (event to viewer screen) across devices, testing DVR/rewind functionality on a live stream, and verifying the stream recovers correctly after a mid-event network interruption.\n\nCommon defects: excessive latency causing viewers to see spoilers from social media/neighbors before the stream catches up, live stream freezing at the 'live edge' after a network blip, and DVR controls breaking during ad breaks.\n\nBest practice: benchmark latency against a real broadcast/reference feed side-by-side (not just an internal target number), since viewer complaints about live sports are almost always latency-comparison complaints against another source."
+  },
+  {
+    "id": "KT-OTT-008",
+    "topic": "CDN & Content Delivery Testing",
+    "keywords": [
+      "cdn testing",
+      "content delivery testing ott",
+      "cdn failover testing"
+    ],
+    "answer": "CDN testing validates that video content is delivered reliably and performantly from edge servers close to the viewer, including failover between multiple CDN providers (multi-CDN setups are common for large OTT platforms).\n\nKey scenarios: CDN failover when a primary CDN degrades or fails, cache-hit performance for popular vs. long-tail content, and regional delivery performance across the platform's target geographies.\n\nCommon defects: playback stalling during CDN failover instead of switching seamlessly, stale or corrupted cached segments causing playback errors, and inconsistent performance in underserved regions.\n\nBest practice: run synthetic monitoring from multiple geographic vantage points continuously in production, not just pre-release, since CDN issues are often regional and time-of-day dependent (peak traffic events)."
+  },
+  {
+    "id": "KT-OTT-009",
+    "topic": "Downloads & Offline Viewing Testing",
+    "keywords": [
+      "offline viewing testing",
+      "download testing ott",
+      "offline playback testing"
+    ],
+    "answer": "Download/offline testing validates that users can download content for offline playback, including download management, storage limits, and expiry rules tied to licensing.\n\nKey scenarios: download pause/resume across app restarts and network loss, storage-full handling, and offline license expiry (content becoming unplayable after the allowed offline window).\n\nCommon defects: downloads silently failing or corrupting without a clear error to the user, expired offline content still playable (compliance risk) or valid content becoming unplayable early, and downloaded content not deleting properly when storage is reclaimed.\n\nBest practice: explicitly test the offline expiry countdown boundary (content playing right up to expiry, then correctly blocked) since license-expiry logic is a common source of both playability bugs and content-partner compliance issues."
+  }
+]

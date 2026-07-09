@@ -1,0 +1,513 @@
+[
+  {
+    "id": "KT-GAME-000",
+    "topic": "Types of Testing in Gaming (QA Overview)",
+    "keywords": [
+      "types of testing",
+      "kind of testing",
+      "testing types",
+      "categories of testing",
+      "what testing is done"
+    ],
+    "answer": "In gaming QA, testing is generally grouped into these categories:\n(1) Functional/Gameplay Testing - verifying core mechanics, controls, quests, and UI work as designed;\n(2) Compatibility Testing - checking behavior across devices, OS versions, resolutions, and platforms (PC/console/mobile);\n(3) Performance Testing - FPS, load times, memory/CPU/GPU usage, and stability under stress;\n(4) Network & Multiplayer Testing - matchmaking, lobby, latency, synchronization, and reconnection;\n(5) Monetization & Economy Testing - purchases, currency balance, rewards, and store flows;\n(6) Security & Anti-Cheat Testing - exploit prevention, save/data tampering, and fair-play enforcement;\n(7) Localization Testing - text, currency, and cultural adaptation across regions;\n(8) Regression & Smoke Testing - ensuring new builds/patches don't break existing features;\n(9) Automation Testing - scripting repetitive checks (login, matchmaking, UI flows) to run continuously in CI;\n(10) LiveOps/Production Testing - monitoring live builds, events, and hotfixes post-launch. A mature gaming QA strategy blends manual exploratory testing (for 'feel' and edge cases) with automated regression suites, plus specialized performance/network testing for multiplayer titles."
+  },
+  {
+    "id": "KT-GAME-001",
+    "topic": "Gaming Domain Overview",
+    "keywords": [
+      "gaming domain overview",
+      "test lead",
+      "qa lead",
+      "understand gaming domain",
+      "new to gaming qa",
+      "gaming qa fundamentals"
+    ],
+    "answer": "The gaming domain differs from typical enterprise software in a few key ways a test/QA lead should internalize:\n(1) Experience quality matters as much as correctness - a bug-free but 'unfun' or laggy game still fails;\n(2) Live titles ship continuously (patches, seasonal content, events) rather than in a handful of releases, so regression and smoke testing must be fast and repeatable;\n(3) Testing spans far more dimensions than typical apps - gameplay logic, physics/AI, real-time multiplayer networking, monetization/economy balance, device/platform compatibility, and anti-cheat/security;\n(4) Performance is a functional requirement, not a nice-to-have - frame rate drops or memory leaks are release blockers;\n(5) Community and live telemetry become part of your test signal post-launch (crash reports, player-reported bugs, analytics anomalies). As a test lead, your QA objectives typically include: building a risk-based test strategy covering functional and non-functional areas, establishing automated regression/smoke suites for CI/CD, setting up dedicated performance and network test environments, defining exit criteria for each build stage (dev to QA to cert to live), and creating fast feedback loops with live-ops so production issues get triaged quickly. Familiarity with common defect types (desync, save corruption, crashes, economy imbalance, cert compliance failures) helps you prioritize coverage where risk is highest."
+  },
+  {
+    "id": "KT-GAME-002",
+    "topic": "Game Development Lifecycle",
+    "keywords": [
+      "game development lifecycle",
+      "game dev lifecycle",
+      "pre-production",
+      "production phase games"
+    ],
+    "answer": "Game development typically follows these phases: Concept/Pre-production (pitch, prototyping, core-loop validation), Production (building levels, systems, art, and content - the longest phase), Alpha (feature-complete but rough, internal testing begins in earnest), Beta (content-complete, focus shifts to polish, performance, and bug-fixing; often includes closed/open beta with real players), Certification/Submission (console/platform holder compliance checks - TRC/XR requirements), Launch/Gold Master, and Live Ops/Post-launch (patches, DLC, seasonal content, ongoing balancing). QA is involved from pre-production (validating the core loop is fun and testable) through live ops (monitoring production health). Unlike traditional software, 'done' rarely means final - most modern games keep iterating for months or years after launch."
+  },
+  {
+    "id": "KT-GAME-003",
+    "topic": "Gaming Terminologies",
+    "keywords": [
+      "gaming terminologies",
+      "gaming terms",
+      "gaming glossary",
+      "common gaming terms"
+    ],
+    "answer": "Common terms a QA engineer should know: Build - a compiled, testable version of the game; Sprint/Milestone - dev cycle checkpoints; Cert/TRC/XR - platform holder (Sony/Microsoft/Nintendo) technical requirements a game must pass before release; Desync - when multiplayer clients' game states diverge; Hitbox/Hurtbox - collision detection areas for damage; Frame drop/Stutter - performance hiccups affecting smoothness; Aggro - NPC/AI targeting behavior; Nerf/Buff - reducing/increasing an item or ability's power for balance; Griefing - deliberately ruining another player's experience; Exploit - using a bug for unintended advantage; LiveOps - the team/process managing a game after launch; Soft launch - releasing in a limited region first to gather data before global release."
+  },
+  {
+    "id": "KT-GAME-004",
+    "topic": "Types of Games",
+    "keywords": [
+      "types of games",
+      "video game genres",
+      "game genres"
+    ],
+    "answer": "Major genres, each with distinct QA focus: Action/FPS (twitch reflexes, hit registration, weapon balance), RPG (character progression, quest logic, save states), Strategy/RTS (AI pathing, resource balance, large-scale performance), Sports/Racing (physics accuracy, controller responsiveness), Puzzle/Casual (mobile performance, monetization flows), MOBA (team balance, matchmaking, network sync), Battle Royale (large-scale multiplayer, shrinking-zone logic, performance under many concurrent players), and Simulation (systemic interactions, edge-case combinations). Knowing the genre tells you where the highest-risk test areas are - e.g., competitive multiplayer games need heavy network/latency testing, while narrative RPGs need deep save/load and quest-branch testing."
+  },
+  {
+    "id": "KT-GAME-005",
+    "topic": "Game Architecture",
+    "keywords": [
+      "game architecture",
+      "client server architecture games",
+      "game engine architecture"
+    ],
+    "answer": "Most modern games use a client-server or peer-to-peer architecture layered on a game engine (Unity/Unreal/proprietary). Core architectural components QA should understand: the game loop (update/render cycle running many times per second), entity-component systems (how game objects and behaviors are composed), the networking layer (authoritative server vs. client-side prediction), the save/serialization system, and the content pipeline (how art/levels/assets get built into the game). Understanding architecture helps testers reason about why a bug happens - e.g., a desync bug likely points to client-prediction/server-reconciliation logic, while a save corruption bug points to the serialization layer."
+  },
+  {
+    "id": "KT-GAME-006",
+    "topic": "Gaming Platforms",
+    "keywords": [
+      "gaming platforms",
+      "console pc mobile testing",
+      "platform differences games"
+    ],
+    "answer": "Games typically ship across PC, consoles (PlayStation, Xbox, Nintendo Switch), and mobile (iOS/Android), sometimes cloud gaming services too. Each platform has different input methods (keyboard/mouse vs. controller vs. touch), performance constraints (fixed console hardware vs. wildly varying PC/mobile specs), and certification requirements (first-party cert for consoles, store guidelines for mobile). QA must validate platform-specific behaviors: controller remapping and achievements/trophies on console, touch controls and battery/thermal behavior on mobile, and a much wider hardware compatibility matrix on PC. Cross-platform play adds another layer - testing that players on different platforms can matchmake and play fairly together."
+  },
+  {
+    "id": "KT-GAME-007",
+    "topic": "Game Engines",
+    "keywords": [
+      "game engines",
+      "unity engine",
+      "unreal engine",
+      "godot engine",
+      "unity",
+      "unreal",
+      "godot"
+    ],
+    "answer": "Common engines: Unity (C#, popular for mobile/indie/2D-3D, large asset ecosystem), Unreal Engine (C++/Blueprints, known for high-fidelity 3D and strong tooling for AAA titles), and Godot (open-source, lightweight, growing indie adoption). QA benefits from knowing the engine because it dictates available debugging/profiling tools (Unity Profiler, Unreal Insights), how to reproduce bugs (engine-specific console commands, dev builds with debug overlays), and common engine-specific bug patterns (e.g., Unreal's garbage collection stalls, Unity's asset bundle loading issues). Engine choice also affects performance testing approach and available automation hooks."
+  },
+  {
+    "id": "KT-GAME-008",
+    "topic": "Gaming Business Model",
+    "keywords": [
+      "gaming business model",
+      "free to play monetization",
+      "premium vs f2p",
+      "free to play",
+      "f2p"
+    ],
+    "answer": "Common business models: Premium (one-time purchase), Free-to-Play/F2P (free download, revenue from in-app purchases/ads), Subscription (Game Pass-style access), and Hybrid (free base game plus premium DLC/season pass). F2P titles need heavy QA focus on monetization flows (purchases, currency conversion, store), game economy balance (avoiding pay-to-win perception or currency exploits), and ad integration (correct triggers, no broken ad placements). Premium titles focus QA more on core content completeness and polish since there's no ongoing purchase funnel to protect. Understanding the business model helps a test lead prioritize which systems carry the highest financial/reputational risk."
+  },
+  {
+    "id": "KT-GAME-009",
+    "topic": "LiveOps",
+    "keywords": [
+      "liveops",
+      "live operations gaming",
+      "post launch content testing"
+    ],
+    "answer": "LiveOps is the ongoing operation of a game after launch - seasonal events, balance patches, new content drops, and live monitoring. QA's role shifts here from pre-release validation to fast-turnaround regression testing (since patches ship frequently, sometimes weekly), event-specific testing (time-limited content, special store offers, leaderboard resets), and production monitoring (watching crash rates, error logs, and player reports for regressions).\n\nBest practice: maintain a lean, highly automated smoke/regression suite so each LiveOps patch can be validated quickly, and have a rollback/hotfix plan ready since live issues affect real paying players immediately."
+  },
+  {
+    "id": "KT-GAME-010",
+    "topic": "Gaming SDLC vs Traditional SDLC",
+    "keywords": [
+      "gaming sdlc vs traditional sdlc",
+      "game sdlc",
+      "software development lifecycle games"
+    ],
+    "answer": "Traditional SDLC usually ends at 'release' with periodic maintenance releases. Gaming SDLC treats launch as the start of an extended live lifecycle: continuous content updates, live events, and community-driven balance changes for months or years. Other differences: gaming SDLC includes a certification/submission phase unique to consoles (TRC/XR compliance, which can gate a release for weeks); testing must cover 'fun'/experience quality, not just functional correctness; and performance (FPS, load times) is tested as rigorously as functional bugs since players are highly sensitive to it. Traditional QA metrics (defect density, pass/fail rate) still apply, but gaming QA adds genre-specific dimensions like network desync rate and player-reported bug volume post-launch."
+  },
+  {
+    "id": "KT-GAME-011",
+    "topic": "Gameplay Testing",
+    "keywords": [
+      "gameplay testing",
+      "core mechanics testing",
+      "game feel testing"
+    ],
+    "answer": "Gameplay testing validates that core mechanics work as designed AND feel good to play - movement, combat, physics, scoring, win/loss conditions.\n\nKey test scenarios: verifying rules are enforced correctly (can't move through walls, damage calculations are accurate), testing edge cases in mechanics (simultaneous inputs, boundary conditions in levels), and 'feel' testing (responsiveness, difficulty curve, balance).\n\nCommon production defects: exploitable mechanics (infinite jumps, clipping through geometry), unbalanced difficulty spikes, and inconsistent rule enforcement across similar scenarios.\n\nBest practice: combine scripted functional tests for rule correctness with structured exploratory testing sessions for feel and balance, since 'feels right' can't be fully automated."
+  },
+  {
+    "id": "KT-GAME-012",
+    "topic": "Character Testing",
+    "keywords": [
+      "character testing",
+      "player character testing",
+      "avatar testing games"
+    ],
+    "answer": "Character testing covers player and NPC character behavior: animations, hitboxes/collision, movement, abilities, and customization systems.\n\nKey scenarios: verifying animations blend correctly during transitions (e.g., run-to-jump), hitbox accuracy relative to visuals (no 'invisible wall' hits), ability cooldowns and interactions between multiple abilities, and character customization (outfits/skins rendering correctly, no clipping).\n\nCommon defects: animation glitches (T-posing, floating/sliding characters), hitbox misalignment causing unfair hits/misses, and ability combos that break game balance or crash the game.\n\nBest practice: test characters across all supported animation states and in combination with other systems (e.g., abilities while swimming, on ladders, in vehicles) since interaction bugs are common."
+  },
+  {
+    "id": "KT-GAME-013",
+    "topic": "Controls & Input Testing",
+    "keywords": [
+      "controls & input testing",
+      "input testing games",
+      "controller testing"
+    ],
+    "answer": "Input testing verifies that all supported input methods (keyboard/mouse, gamepad, touch) respond correctly and consistently.\n\nKey scenarios: input remapping/rebinding, simultaneous multi-input handling (e.g., controller and keyboard plugged in together), input buffering during animations, and accessibility options (button-hold vs. toggle, sensitivity settings).\n\nCommon defects: input lag or dropped inputs under load, remapped controls not persisting or not applying in all menus, and inconsistent behavior between input devices for the same action.\n\nBest practice: test on all officially supported controllers/peripherals, not just the primary dev-kit controller, and include automated input-injection tests for regression coverage of core control schemes."
+  },
+  {
+    "id": "KT-GAME-014",
+    "topic": "Mission & Quest Testing",
+    "keywords": [
+      "mission & quest testing",
+      "quest testing games",
+      "mission testing"
+    ],
+    "answer": "Mission/quest testing validates that objectives trigger, track, and complete correctly, including branching paths and failure states.\n\nKey scenarios: completing objectives out of the 'expected' order, abandoning and re-accepting a quest, quest state persistence through save/load, and dialogue/cutscene triggers firing exactly once.\n\nCommon defects: quests getting stuck in an unfinishable state (a required NPC/item is missing or was consumed early), objective markers pointing to the wrong location, and quest-log clutter from duplicate or orphaned entries.\n\nBest practice: map out all branch paths and specifically test non-linear completion orders, since most quest bugs come from players not following the 'intended' path."
+  },
+  {
+    "id": "KT-GAME-015",
+    "topic": "Save & Resume Testing",
+    "keywords": [
+      "save & resume testing",
+      "save game testing",
+      "load game testing"
+    ],
+    "answer": "Save/resume testing ensures game state persists accurately across save, quit, and reload cycles.\n\nKey scenarios: saving/loading at every major state (mid-combat, mid-cutscene, mid-menu), save file corruption recovery, cross-device/cloud save sync, and save compatibility across game version updates/patches.\n\nCommon defects: lost progress or items after reload, corrupted saves that crash on load, and cloud-sync conflicts overwriting more recent local progress.\n\nBest practice: automate save/load regression checks on every build (quick-save/quick-load loops) and always test saves made in an older game version loading correctly after a patch, since this is a frequent live-bug source."
+  },
+  {
+    "id": "KT-GAME-016",
+    "topic": "Checkpoint Validation",
+    "keywords": [
+      "checkpoint validation",
+      "checkpoint testing games",
+      "checkpoint"
+    ],
+    "answer": "Checkpoint testing verifies that in-progress state (position, health, inventory, quest progress) is captured correctly at each checkpoint and restored accurately on death/retry.\n\nKey scenarios: dying immediately after a checkpoint vs. right before the next one, checkpoints inside scripted sequences/cutscenes, and checkpoint behavior when combined with manual saves.\n\nCommon defects: players respawning with incorrect health/ammo, checkpoints that don't save critical progress (losing collected items), and checkpoint loops where the player gets stuck repeating the same failure.\n\nBest practice: verify checkpoint restoration matches exact expected state - don't just check that the player respawns, check what they respawn with."
+  },
+  {
+    "id": "KT-GAME-017",
+    "topic": "Inventory Testing",
+    "keywords": [
+      "inventory testing",
+      "item system testing games",
+      "inventory system"
+    ],
+    "answer": "Inventory testing covers item pickup, stacking, equipping, dropping, and storage-limit behavior.\n\nKey scenarios: inventory at capacity (what happens when full), stacking/splitting item quantities, equipping items with conflicting requirements (e.g., two-handed weapon plus shield), and item persistence through save/load and trades.\n\nCommon defects: item duplication or item loss exploits, UI showing incorrect item counts/stats, and equipped items not applying their stat bonuses correctly.\n\nBest practice: specifically test boundary conditions (0 items, max stack size, full inventory) and item-duplication edge cases, since dupe bugs are high-severity in games with player trading or economies."
+  },
+  {
+    "id": "KT-GAME-018",
+    "topic": "Achievement Testing",
+    "keywords": [
+      "achievement testing",
+      "trophy testing games",
+      "achievements",
+      "trophies"
+    ],
+    "answer": "Achievement/trophy testing verifies unlock conditions trigger accurately and exactly once, across all supported platforms (each platform holder has its own achievement/trophy API).\n\nKey scenarios: triggering achievements via multiple paths (if more than one way exists), checking they don't fire early/late/duplicate, and offline-then-online sync of achievement unlocks.\n\nCommon defects: achievements not unlocking despite meeting criteria, duplicate unlock notifications, and achievements tied to buggy counters (e.g., 'kill 100 enemies' miscounting).\n\nBest practice: test achievement logic independently from the UI notification - verify the backend unlock state is correct even if the on-screen popup is delayed or missed."
+  },
+  {
+    "id": "KT-GAME-019",
+    "topic": "AI/NPC Testing",
+    "keywords": [
+      "ai/npc testing",
+      "npc behavior testing",
+      "enemy ai testing"
+    ],
+    "answer": "AI/NPC testing validates enemy and companion behavior: pathing, aggro/targeting, combat decision-making, and pattern consistency.\n\nKey scenarios: NPC pathing around complex geometry (stairs, doorways, destructible terrain), aggro range and target-switching logic, group/squad AI coordination, and AI behavior under edge cases (player out of bounds, NPC stuck in geometry).\n\nCommon defects: NPCs getting stuck on terrain, incorrect aggro causing NPCs to ignore the player or attack allies, and AI difficulty inconsistency across similar encounters.\n\nBest practice: test AI in varied level geometry, not just open test rooms, since pathing bugs are highly environment-dependent."
+  },
+  {
+    "id": "KT-GAME-020",
+    "topic": "Tutorial & Onboarding Testing",
+    "keywords": [
+      "tutorial & onboarding testing",
+      "onboarding testing games",
+      "tutorial testing"
+    ],
+    "answer": "Onboarding/tutorial testing ensures new players are guided correctly and can't get stuck or softlocked in early gameplay.\n\nKey scenarios: skipping/replaying tutorial steps, tutorial prompts appearing in the correct order regardless of player action sequence, and tutorial completion tracking (so it doesn't repeat for returning players).\n\nCommon defects: players getting stuck waiting for a prompt that never triggers, tutorial UI blocking important gameplay elements, and tutorial state not persisting for players who quit mid-tutorial.\n\nBest practice: dedicate specific test passes to 'new player' behavior - clicking/exploring outside the expected tutorial path - since onboarding softlocks directly hurt retention metrics."
+  },
+  {
+    "id": "KT-GAME-021",
+    "topic": "Matchmaking Testing",
+    "keywords": [
+      "matchmaking testing",
+      "matchmaking games",
+      "matchmaking"
+    ],
+    "answer": "Matchmaking testing validates that players are paired fairly and efficiently based on skill, region, and party size.\n\nKey scenarios: solo vs. party matchmaking, matchmaking under low player population (backfill/bot behavior), cross-region matchmaking latency trade-offs, and cancel/requeue behavior.\n\nCommon defects: excessively long queue times, skill-mismatched matches, and players getting stuck in a 'searching' state after cancelling.\n\nBest practice: test matchmaking under simulated low-population conditions (not just peak load) since queue-time and fairness problems often only appear when the player pool is thin - exactly when new/live regions need it to work well."
+  },
+  {
+    "id": "KT-GAME-022",
+    "topic": "Lobby Testing",
+    "keywords": [
+      "lobby testing",
+      "pre-game lobby testing",
+      "game lobby"
+    ],
+    "answer": "Lobby testing covers the pre-match waiting room: player-ready states, host/party controls, chat, and map/mode voting.\n\nKey scenarios: players joining/leaving mid-lobby-countdown, host migration if the lobby leader disconnects, and lobby settings syncing correctly to all clients.\n\nCommon defects: lobby getting stuck if a player disconnects at the wrong moment, ready-states not syncing (game starts before everyone is ready), and voting results not applying to the actual match.\n\nBest practice: specifically test disconnect/reconnect timing at every lobby state transition, since lobby bugs are disproportionately caused by players leaving at inconvenient moments."
+  },
+  {
+    "id": "KT-GAME-023",
+    "topic": "Friend Invite Testing",
+    "keywords": [
+      "friend invite testing",
+      "party invite testing games"
+    ],
+    "answer": "Friend/party invite testing validates invite sending, receiving, accepting, and cross-platform party formation.\n\nKey scenarios: inviting friends across platforms (PC inviting console), invite expiration and re-invite behavior, and party-size limits.\n\nCommon defects: invites not delivering or delivering to the wrong recipient, accepted invites failing to actually join the party/lobby, and cross-platform invite failures due to platform-specific friend-list APIs.\n\nBest practice: test invite flows across every supported platform pairing (not just same-platform invites) since cross-play invite bugs are a frequent live-support ticket source."
+  },
+  {
+    "id": "KT-GAME-024",
+    "topic": "Voice & Chat Testing",
+    "keywords": [
+      "voice & chat testing",
+      "in-game chat testing",
+      "voice chat games"
+    ],
+    "answer": "Voice/chat testing covers in-game communication: proximity/team voice chat, text chat, and moderation/muting controls.\n\nKey scenarios: voice activation modes (push-to-talk vs. open-mic), muting/blocking persisting across matches, and chat filtering for inappropriate content.\n\nCommon defects: voice chat not connecting for some party members, mute settings not persisting between sessions, and chat filters missing obvious violations or over-blocking legitimate messages.\n\nBest practice: test voice/chat with real network conditions (packet loss, varying bandwidth) since voice quality issues are highly sensitive to network conditions that lab testing on ideal connections won't reveal."
+  },
+  {
+    "id": "KT-GAME-025",
+    "topic": "Player Synchronization",
+    "keywords": [
+      "player synchronization",
+      "state sync multiplayer testing"
+    ],
+    "answer": "Player sync testing verifies that all clients in a multiplayer match see a consistent game state (positions, health, actions) despite network latency.\n\nKey scenarios: simultaneous actions from multiple players (who 'wins' a race condition), high-latency/packet-loss conditions, and client-side prediction reconciliation when the server correction disagrees with a client's local state.\n\nCommon defects: desync (players seeing different outcomes for the same event), rubber-banding (visible correction snapping), and hit registration disagreeing between shooter and target's clients.\n\nBest practice: use network condition simulation tools (artificial latency/packet loss/jitter) to test sync behavior under realistic, not just ideal, network conditions."
+  },
+  {
+    "id": "KT-GAME-026",
+    "topic": "Reconnection Testing",
+    "keywords": [
+      "reconnection testing",
+      "disconnect reconnect testing games"
+    ],
+    "answer": "Reconnection testing validates that a player who loses connection can rejoin an in-progress match without breaking the game for others.\n\nKey scenarios: brief disconnects (a few seconds) vs. extended ones, reconnecting to the same match vs. being placed in a new one, and state restoration accuracy on rejoin (health, inventory, position).\n\nCommon defects: reconnected players spawning with incorrect state, matches becoming unwinnable/stuck if a key player (like a host) can't reconnect, and reconnect loops where the client repeatedly fails to rejoin.\n\nBest practice: test reconnection at multiple points in a match (start, mid, near-end) since state-restoration bugs often only appear at specific match phases."
+  },
+  {
+    "id": "KT-GAME-027",
+    "topic": "Host Migration",
+    "keywords": [
+      "host migration",
+      "host migration testing games"
+    ],
+    "answer": "Host migration testing applies to peer-to-peer or listen-server architectures, validating that a match continues seamlessly if the hosting player disconnects.\n\nKey scenarios: host disconnecting mid-action (combat, cutscene), migration selecting a new valid host, and state consistency for all players during the handover.\n\nCommon defects: matches ending unexpectedly when the host leaves, noticeable freeze/stutter during migration, and state loss (score, progress) during the handover.\n\nBest practice: since host migration is rare but high-impact when it fails, prioritize automated/scripted host-disconnect tests that run on every build rather than relying only on manual testing to catch this edge case."
+  },
+  {
+    "id": "KT-GAME-028",
+    "topic": "Cross Platform Testing",
+    "keywords": [
+      "cross platform testing",
+      "cross-play testing games"
+    ],
+    "answer": "Cross-platform testing ensures players on different platforms (PC, PlayStation, Xbox, Switch, mobile) can play together fairly.\n\nKey scenarios: input/aim-assist balance between controller and mouse-and-keyboard players, cross-platform matchmaking and party formation, and platform-specific feature parity (e.g., achievements, voice chat) working correctly for each platform in a shared match.\n\nCommon defects: unfair competitive balance between input types, cross-play matchmaking failing silently, and platform-exclusive features breaking the experience for players on other platforms.\n\nBest practice: maintain a dedicated cross-play test matrix covering every platform pairing, since bugs are often specific to one combination of platforms rather than any single platform alone."
+  },
+  {
+    "id": "KT-GAME-029",
+    "topic": "Lag Compensation",
+    "keywords": [
+      "lag compensation",
+      "lag compensation testing"
+    ],
+    "answer": "Lag compensation techniques (client-side prediction, server reconciliation, interpolation) hide network latency from players so actions feel responsive despite delay.\n\nKey test scenarios: verifying hit registration accounts for target movement during the shooter's ping (rewind/rollback), testing fairness at varying latencies for different players in the same match, and checking for exploitable behavior (e.g., 'peeker's advantage').\n\nCommon defects: hits not registering despite visually landing, or registering after the target has clearly moved away, and inconsistent fairness between low-ping and high-ping players.\n\nBest practice: test with asymmetric latency setups (one client artificially delayed) to validate compensation logic behaves fairly for all participants, not just under equal-ping lab conditions."
+  },
+  {
+    "id": "KT-GAME-030",
+    "topic": "Network Latency Testing",
+    "keywords": [
+      "network latency testing",
+      "latency testing games"
+    ],
+    "answer": "Network latency testing measures and validates game behavior under varying ping, jitter, and packet loss.\n\nKey scenarios: gameplay responsiveness at different latency tiers (e.g., under 50ms, 100-150ms, 200ms+), UI/animation smoothing under jitter, and matchmaking region-based latency thresholds.\n\nCommon defects: input lag becoming noticeable/unplayable above certain thresholds, desync increasing disproportionately with latency, and matchmaking placing players in unacceptably high-latency matches.\n\nBest practice: use network emulation tools to systematically test across a latency matrix rather than relying on testers' local (often low-latency) office networks, which won't represent real player conditions."
+  },
+  {
+    "id": "KT-GAME-031",
+    "topic": "Performance Testing",
+    "keywords": [
+      "performance testing",
+      "game performance testing"
+    ],
+    "answer": "Performance testing validates frame rate, load times, and resource usage stay within acceptable targets across supported hardware.\n\nKey scenarios: sustained gameplay in the most graphically/CPU-intensive scenes (large battles, open-world areas), extended play sessions (memory leak detection), and performance on minimum-spec hardware, not just high-end dev kits.\n\nCommon defects: frame drops during specific scenes/effects, degrading performance over long play sessions (leak-driven), and inconsistent performance across different hardware configurations.\n\nBest practice: profile early and often during development (not just at the end) since performance regressions are far cheaper to fix when caught close to the change that caused them."
+  },
+  {
+    "id": "KT-GAME-032",
+    "topic": "FPS Testing",
+    "keywords": [
+      "fps testing",
+      "frame rate testing",
+      "frames per second",
+      "framerate"
+    ],
+    "answer": "FPS testing measures whether the game sustains its target frame rate (commonly 30/60/120 fps) under realistic gameplay conditions.\n\nKey scenarios: worst-case scenes (many on-screen characters/effects, particle-heavy combat), frame-time consistency (avoiding stutter even if average FPS looks fine), and FPS behavior across all supported resolutions/graphics settings.\n\nCommon defects: frame drops in specific high-load scenes, stutter from asset streaming/loading during gameplay, and FPS caps not applying correctly (vsync/frame-limiter bugs).\n\nBest practice: track frame-time consistency (1% and 0.1% lows), not just average FPS - a game can have a good average FPS while still feeling stuttery due to inconsistent frame pacing."
+  },
+  {
+    "id": "KT-GAME-033",
+    "topic": "Memory Leak Testing",
+    "keywords": [
+      "memory leak testing",
+      "memory leak games"
+    ],
+    "answer": "Memory leak testing checks that memory usage doesn't grow unbounded during extended play, which eventually causes crashes or severe slowdowns.\n\nKey scenarios: long play sessions without restarting (hours, not minutes), repeated loading/unloading of levels or menus, and repeated use of features that allocate resources (opening/closing inventory, spawning/despawning effects).\n\nCommon defects: gradual FPS degradation over a session, crashes after extended play, and memory not being released when returning to a main menu after gameplay.\n\nBest practice: run automated long-duration soak tests with memory profiling tools as part of the regular test cycle, since leaks are easy to miss in short manual test sessions but devastating on live builds."
+  },
+  {
+    "id": "KT-GAME-034",
+    "topic": "CPU & GPU Utilization",
+    "keywords": [
+      "cpu & gpu utilization",
+      "cpu gpu profiling games"
+    ],
+    "answer": "CPU/GPU utilization testing profiles how game systems consume processing resources, to find bottlenecks before they cause frame drops.\n\nKey scenarios: profiling CPU-bound systems (AI, physics, game logic) vs. GPU-bound systems (rendering, shaders, particle effects) separately, testing on min-spec hardware where headroom is smallest, and checking multi-core utilization efficiency.\n\nCommon defects: single-core bottlenecks even on multi-core CPUs, GPU-bound stutter from unoptimized shaders/effects, and thermal throttling on laptops/mobile causing performance to degrade over time.\n\nBest practice: use engine profiling tools (Unity Profiler, Unreal Insights, platform-specific tools) to pinpoint whether a performance issue is CPU- or GPU-bound before recommending a fix - treating the wrong bottleneck wastes optimization effort."
+  },
+  {
+    "id": "KT-GAME-035",
+    "topic": "Device Compatibility Testing",
+    "keywords": [
+      "device compatibility testing",
+      "hardware compatibility games"
+    ],
+    "answer": "Device compatibility testing verifies the game runs correctly across the full range of supported hardware - critical for PC and mobile where specs vary enormously.\n\nKey scenarios: testing on minimum-spec devices (not just current-gen flagships), varying screen resolutions/aspect ratios, and GPU/driver-specific rendering differences on PC.\n\nCommon defects: UI elements misplaced or cut off on non-standard aspect ratios, crashes or graphical corruption on specific GPU vendors/drivers, and unacceptable performance on minimum-spec devices that were technically 'supported.'\n\nBest practice: maintain a real device lab (or cloud device farm for mobile) covering your actual player hardware distribution, not just the highest-end devices available to the QA team."
+  },
+  {
+    "id": "KT-GAME-036",
+    "topic": "Battery Consumption Testing",
+    "keywords": [
+      "battery consumption testing",
+      "battery drain testing mobile games"
+    ],
+    "answer": "Battery testing (primarily for mobile/handheld) measures how much power the game consumes during typical play, since excessive drain hurts player retention.\n\nKey scenarios: battery drain during typical gameplay vs. menu/idle screens, thermal throttling effects on performance and battery over long sessions, and comparing battery impact across graphics quality settings.\n\nCommon defects: excessive battery drain relative to similar games, devices overheating during extended play, and background processes continuing to drain battery when the game is paused/minimized.\n\nBest practice: measure battery drain rate (percent per hour) on representative mid-range devices, not just flagships, since battery and thermal headroom is smallest on the hardware most of your player base likely owns."
+  },
+  {
+    "id": "KT-GAME-037",
+    "topic": "Loading Time Testing",
+    "keywords": [
+      "loading time testing",
+      "load time testing games"
+    ],
+    "answer": "Loading time testing measures how long players wait during level loads, game boot, and asset streaming, since long loads directly hurt player experience.\n\nKey scenarios: cold boot time, level-to-level transition time, and asset streaming during open-world gameplay (checking for hitches when new areas load).\n\nCommon defects: excessively long load screens, stutter/hitches from streaming assets mid-gameplay, and loading screens that hang or fail to progress.\n\nBest practice: measure load times on both storage types your game supports (HDD vs. SSD, or different mobile storage speeds) since load-time complaints often correlate strongly with storage medium, not just CPU/GPU performance."
+  },
+  {
+    "id": "KT-GAME-038",
+    "topic": "Network Switching Testing",
+    "keywords": [
+      "network switching testing",
+      "wifi to cellular testing games"
+    ],
+    "answer": "Network switching testing (mainly mobile) validates gameplay continuity when a player's connection changes - e.g., moving from Wi-Fi to cellular data or between cell towers.\n\nKey scenarios: switching networks mid-match, brief total connectivity loss during a switch, and behavior when switching to a much slower connection type.\n\nCommon defects: matches disconnecting entirely on network switch even when connectivity is only briefly interrupted, save/purchase state getting lost during a switch, and excessive reconnection time after switching.\n\nBest practice: specifically test the transition moment (not just 'on Wi-Fi' and 'on cellular' as separate states) since most switching bugs occur in the handover window itself."
+  },
+  {
+    "id": "KT-GAME-039",
+    "topic": "Crash Testing",
+    "keywords": [
+      "crash testing",
+      "game crash testing",
+      "game crashes"
+    ],
+    "answer": "Crash testing focuses on finding and eliminating unhandled crashes - one of the most damaging defect types since they end the play session abruptly and hurt store ratings/retention.\n\nKey scenarios: stress-testing memory-intensive scenes, rapid/unusual input sequences ('button mashing'), and boundary conditions (max inventory, max party size, extreme values).\n\nCommon defects: crashes tied to specific hardware/driver combinations, crashes from null-reference or out-of-bounds errors in edge-case game states, and crashes during save/load or scene transitions.\n\nBest practice: integrate automated crash reporting (symbolicated stack traces) into every build so crashes from internal QA, beta testers, and live players all funnel into one triage pipeline - this is far more effective than relying solely on manual bug reports."
+  },
+  {
+    "id": "KT-GAME-040",
+    "topic": "Stress & Scalability Testing",
+    "keywords": [
+      "stress & scalability testing",
+      "load testing multiplayer games",
+      "server stress testing"
+    ],
+    "answer": "Stress/scalability testing validates game servers and systems under high concurrent load - critical for multiplayer titles at launch or during live events.\n\nKey scenarios: simulating thousands of concurrent players hitting matchmaking/login simultaneously (e.g., at a game's launch or a big patch/event), sustained peak load over hours, and graceful degradation behavior when capacity limits are exceeded.\n\nCommon defects: login/matchmaking queues collapsing under launch-day traffic, database bottlenecks causing widespread lag, and servers crashing rather than gracefully rejecting excess connections.\n\nBest practice: run load tests at multiples of your expected peak concurrent users (not just the expected number) since real launches and viral events routinely exceed forecasts."
+  },
+  {
+    "id": "KT-GAME-041",
+    "topic": "Payment Testing",
+    "keywords": [
+      "payment testing games",
+      "in game payment testing"
+    ],
+    "answer": "Payment testing validates real-money transaction flows: purchase initiation, payment processing, receipt/confirmation, and refund handling.\n\nKey scenarios: testing across all supported payment methods (credit card, platform wallet, carrier billing, gift cards), failed/declined payment handling, and duplicate-charge prevention on retry.\n\nCommon defects: players being charged without receiving their purchased item ('lost purchase'), duplicate charges on network retries, and refunds not correctly reversing in-game currency/items.\n\nBest practice: test payment failure and retry scenarios as thoroughly as the happy path - 'charged but didn't receive item' is one of the most damaging and support-ticket-heavy bug categories in F2P games."
+  },
+  {
+    "id": "KT-GAME-042",
+    "topic": "Store & In-App Purchase Testing",
+    "keywords": [
+      "store & in-app purchase testing",
+      "iap testing",
+      "in-app purchase testing"
+    ],
+    "answer": "Store/IAP testing validates the in-game storefront: item listings, pricing, purchase flow, and item delivery.\n\nKey scenarios: purchasing each SKU/bundle at least once, verifying regional pricing/currency display, and testing store behavior when a purchase is interrupted (app closed mid-transaction).\n\nCommon defects: incorrect pricing displayed for a region, purchased items not appearing in inventory promptly, and store UI showing stale availability (e.g., a limited-time offer still shown after expiring).\n\nBest practice: validate the full purchase-to-delivery pipeline end-to-end (not just the UI) including server-side entitlement grants, since store UI can look correct while the backend fails to actually grant the item."
+  },
+  {
+    "id": "KT-GAME-043",
+    "topic": "Reward & Daily Bonus Testing",
+    "keywords": [
+      "reward & daily bonus testing",
+      "daily rewards testing games",
+      "login bonus testing"
+    ],
+    "answer": "Reward/daily-bonus testing validates recurring reward systems: daily login streaks, quest rewards, and event bonuses.\n\nKey scenarios: streak continuity across timezone changes and daylight saving transitions, claiming rewards right at day-boundary edge cases, and reward-stacking behavior (multiple reward sources triggering simultaneously).\n\nCommon defects: streaks resetting incorrectly due to timezone handling bugs, rewards claimable multiple times per day (currency exploit), and reward notifications not clearing after being claimed.\n\nBest practice: explicitly test timezone and server-time edge cases (midnight UTC rollover, DST changes) since date/time bugs are a very common root cause of reward-system defects."
+  },
+  {
+    "id": "KT-GAME-044",
+    "topic": "Game Economy Testing",
+    "keywords": [
+      "game economy testing",
+      "in-game currency testing",
+      "economy balance testing"
+    ],
+    "answer": "Game economy testing validates the balance of currencies, item drop rates, and pricing across the whole game - ensuring progression feels fair and the economy isn't exploitable.\n\nKey scenarios: currency-earning rate vs. spending rate over typical play sessions, drop-rate verification against designed probabilities, and testing for currency/item duplication exploits.\n\nCommon defects: currency generation exploits (infinite gold glitches), drop rates not matching designed probabilities (statistically verified over large samples), and economy imbalance that makes premium currency feel mandatory rather than optional.\n\nBest practice: economy testing needs both QA verification (does the system work as coded) and data-driven analysis (does the actual live economy behave as designed) - partner closely with game design/data teams and monitor live economy telemetry after launch."
+  },
+  {
+    "id": "KT-GAME-045",
+    "topic": "Leaderboard Testing",
+    "keywords": [
+      "leaderboard testing",
+      "ranking system testing games",
+      "leaderboard"
+    ],
+    "answer": "Leaderboard testing validates that rankings update accurately and fairly, and resist manipulation.\n\nKey scenarios: score/rank updates in real time or on the expected refresh cycle, tie-breaking logic, and leaderboard resets (seasonal/weekly) happening correctly and on schedule.\n\nCommon defects: scores not updating or updating with a significant delay, cheating/exploited scores appearing on public leaderboards, and leaderboard resets losing historical data that should have been archived.\n\nBest practice: include anti-cheat validation as part of leaderboard testing - a technically 'working' leaderboard that displays impossible scores from cheaters is still a failed feature from the player's perspective."
+  },
+  {
+    "id": "KT-GAME-046",
+    "topic": "Analytics Validation",
+    "keywords": [
+      "analytics validation",
+      "game analytics testing",
+      "telemetry testing"
+    ],
+    "answer": "Analytics validation ensures gameplay telemetry events (level starts/completions, purchases, deaths, session length) are captured accurately, since these events drive live design and business decisions.\n\nKey scenarios: verifying each key event fires exactly once at the correct trigger point, checking event payloads contain correct/complete data, and testing analytics behavior offline-then-reconnected (queued events syncing correctly).\n\nCommon defects: duplicate or missing events skewing metrics, incorrect event parameters (wrong level ID, wrong currency amount), and analytics SDK failures silently dropping events with no visible in-game symptom.\n\nBest practice: validate analytics using a real event-inspection tool/dashboard during test passes, not just code review, since these bugs are invisible to players but can badly mislead the whole studio's post-launch decisions."
+  },
+  {
+    "id": "KT-GAME-047",
+    "topic": "Security & Cheat Prevention",
+    "keywords": [
+      "security & cheat prevention",
+      "anti cheat testing",
+      "cheat testing games",
+      "anti-cheat",
+      "cheating"
+    ],
+    "answer": "Security/anti-cheat testing validates defenses against exploits, memory editing, speed hacks, and unauthorized data modification.\n\nKey scenarios: testing common cheat vectors (memory editors, packet manipulation, save-file tampering), verifying server-side validation rejects impossible client-reported values (e.g., speed/position outside physical limits), and testing anti-cheat detection/ban-flow accuracy (including false-positive risk).\n\nCommon defects: client-trusted values that should be server-validated (classic cheating vector), anti-cheat systems flagging legitimate players (false positives), and exploitable race conditions in transactions (item duplication, currency exploits).\n\nBest practice: follow 'never trust the client' - critical game state (currency, inventory, match outcomes) should always be validated or authoritative on the server, since client-side checks alone can always be bypassed by a determined cheater."
+  },
+  {
+    "id": "KT-GAME-048",
+    "topic": "Production Smoke Testing",
+    "keywords": [
+      "production smoke testing",
+      "smoke test live build games"
+    ],
+    "answer": "Production smoke testing is a fast, focused pass run immediately after a build or patch goes live, checking that core systems (login, matchmaking, store, critical gameplay loop) work before the wider player base is exposed to the update.\n\nKey scenarios: login/authentication, core gameplay loop start-to-finish, and store/purchase flow - the smallest set of checks that would catch a launch-blocking issue.\n\nCommon defects caught here: server misconfiguration after deployment, broken login due to a backend/version mismatch, and store outages from a bad configuration push.\n\nBest practice: keep the production smoke suite short (minutes, not hours) and highly automated, so it can run immediately after every deploy without slowing down release cadence - its job is catching catastrophic issues fast, not full regression coverage."
+  },
+  {
+    "id": "KT-GAME-049",
+    "topic": "Gaming Test Strategy",
+    "keywords": [
+      "gaming test strategy",
+      "qa strategy games",
+      "test plan gaming"
+    ],
+    "answer": "A solid gaming test strategy is risk-based: prioritize coverage where failure is most costly (crashes, payment/economy bugs, competitive-integrity issues) over lower-risk cosmetic issues. A typical strategy layers: automated unit/integration tests for core systems, automated regression/smoke suites run in CI on every build, dedicated performance and network test passes on a cadence (not just before major releases), structured exploratory testing sessions for 'feel' and edge cases that automation can't catch, and closed/open beta testing with real players before major launches. As a test lead, you'll also define entry/exit criteria for each build milestone (dev, alpha, beta, cert, live), decide what's automated vs. manual, and set up fast feedback loops with live-ops so production issues get triaged quickly.\n\nBest practice: revisit and rebalance the strategy each milestone - a strategy tuned for pre-launch functional coverage needs to shift toward fast regression and production monitoring once the game goes live."
+  },
+  {
+    "id": "KT-GAME-050",
+    "topic": "Real Production Defects & High Risk Scenarios",
+    "keywords": [
+      "real production defects & high risk scenarios",
+      "high risk gaming bugs",
+      "production defects games"
+    ],
+    "answer": "High-risk categories that most frequently cause real production incidents in games:\n(1) Economy exploits - currency/item duplication bugs that get discovered and spread rapidly in the community;\n(2) Server-side validation gaps - trusting client data for anything valuable (leaderboards, purchases, match outcomes);\n(3) Save/data corruption - especially after patches that change data schemas without proper migration;\n(4) Cert/compliance regressions - a patch accidentally breaking a platform-required feature (e.g., achievements, parental controls) after passing cert once;\n(5) LiveOps event bugs - time-limited events are tested under time pressure and are a common source of live incidents;\n(6) Scaling failures - launch-day or viral-moment traffic exceeding load-test assumptions.\n\nBest practice: maintain a 'high-risk checklist' derived from your own title's post-mortems and run it as a mandatory gate before every significant release, since these categories account for a disproportionate share of severe live incidents relative to how much dev time is spent on them."
+  }
+]
